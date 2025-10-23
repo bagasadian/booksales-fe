@@ -12,6 +12,11 @@ import AdminGenres from './pages/admin/genres/index';
 import CreateGenre from './pages/admin/genres/create';
 import AdminAuthors from "./pages/admin/authors/index";
 import CreateAuthor from "./pages/admin/authors/create";
+import BookEdit from "./pages/admin/books/edit";
+import ShowBook from "./pages/public/books/show";
+import EditGenre from './pages/admin/genres/edit';
+import EditAuthor from "./pages/admin/authors/edit";
+
 
 function App() {
   return (
@@ -20,7 +25,11 @@ function App() {
         {/* Public */}
         <Route element={<PublicLayout />}>
           <Route index element={<Home />} />
-          <Route path="books" element={<Books />} />
+
+          <Route path="books" >
+            <Route index element={<Books />} />
+            <Route path="show/:id" element={<ShowBook/>} />
+          </Route>
         </Route>
 
         {/* Auth */}
@@ -34,16 +43,19 @@ function App() {
           <Route path="books">
             <Route index element={<AdminBooks />} />
             <Route path="create" element={<BookCreate />} />
+            <Route path="edit/:id" element={<BookEdit />} />
           </Route>
 
           <Route path="genres">
             <Route index element={<AdminGenres />} />
             <Route path="create" element={<CreateGenre />} />
+            <Route path="edit/:id" element={<EditGenre />} />
           </Route>
 
           <Route path="authors">
             <Route index element={<AdminAuthors />} />
             <Route path="create" element={<CreateAuthor />} />
+            <Route path="edit/:id" element={<EditAuthor />} />
           </Route>
 
         </Route>
