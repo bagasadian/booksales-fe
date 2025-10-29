@@ -13,7 +13,7 @@ export const login = async ({ email, password}) => {
 
 export const logout = async ({token}) => {
   try {
-    const {data} = await API.post('/logout', {token}, {
+    const {data} = await API.post('/logout', {}, {
       headers: {
         Authorization: `Bearer ${localStorage.getItem('accessToken')}`
       }

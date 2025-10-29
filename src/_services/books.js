@@ -1,9 +1,18 @@
 import {API} from "../_api"
 
 export const getBooks = async () => {
-const {data} = await API.get("/books")
-return data.data
-}
+  try {
+    const { data } = await API.get("/books", {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+      },
+    });
+    return data;
+  } catch (error) {
+    console.error("Gagal mengambil data buku:", error);
+    throw error;
+  }
+};
 
 export const createBook = async (data) => {
   try {
